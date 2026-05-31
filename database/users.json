@@ -1,0 +1,56 @@
+[
+  {
+    "id": "1",
+    "username": "admin",
+    "password": "$2a$10$fH5lGxqUOn9qaEgMdZC7peW2qIvjQz2YOSeLAXCsV5xIMzQ5kuVSO",
+    "name": "Administrator",
+    "email": "admin@schoollms.uz",
+    "role": "admin",
+    "avatar": null,
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "isActive": true
+  },
+  {
+    "id": "2",
+    "username": "teacher1",
+    "password": "$2a$10$fH5lGxqUOn9qaEgMdZC7peW2qIvjQz2YOSeLAXCsV5xIMzQ5kuVSO",
+    "name": "Akbar Toshmatov",
+    "email": "akbar@schoollms.uz",
+    "role": "teacher",
+    "subject": "Matematika",
+    "avatar": null,
+    "createdAt": "2024-01-02T00:00:00.000Z",
+    "isActive": true
+  },
+  {
+    "id": "3",
+    "username": "student1",
+    "password": "$2a$10$fH5lGxqUOn9qaEgMdZC7peW2qIvjQz2YOSeLAXCsV5xIMzQ5kuVSO",
+    "name": "Zafar Karimov",
+    "email": "zafar@schoollms.uz",
+    "role": "student",
+    "grade": "10-A",
+    "avatar": null,
+    "createdAt": "2024-01-03T00:00:00.000Z",
+    "isActive": true,
+    "enrolledCourses": [
+      "1",
+      "2"
+    ]
+  },
+  {
+    "id": "4",
+    "username": "student2",
+    "password": "$2a$10$fH5lGxqUOn9qaEgMdZC7peW2qIvjQz2YOSeLAXCsV5xIMzQ5kuVSO",
+    "name": "Malika Yusupova",
+    "email": "malika@schoollms.uz",
+    "role": "student",
+    "grade": "10-A",
+    "avatar": null,
+    "createdAt": "2024-01-04T00:00:00.000Z",
+    "isActive": true,
+    "enrolledCourses": [
+      "1"
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1",
+    "studentId": "3",
+    "studentName": "Zafar Karimov",
+    "courseId": "1",
+    "assignmentId": "1",
+    "score": 95,
+    "maxScore": 100,
+    "percentage": 95,
+    "grade": "A",
+    "feedback": "Juda yaxshi ishladi!",
+    "gradedBy": "2",
+    "gradedAt": "2024-03-16T10:00:00.000Z"
+  }
+]

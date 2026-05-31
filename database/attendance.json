@@ -1,0 +1,65 @@
+[
+  {
+    "id": "1",
+    "courseId": "1",
+    "date": "2024-03-01",
+    "teacherId": "2",
+    "records": [
+      {
+        "studentId": "3",
+        "studentName": "Zafar Karimov",
+        "status": "present",
+        "note": ""
+      },
+      {
+        "studentId": "4",
+        "studentName": "Malika Yusupova",
+        "status": "present",
+        "note": ""
+      }
+    ],
+    "createdAt": "2024-03-01T09:00:00.000Z"
+  },
+  {
+    "id": "2",
+    "courseId": "1",
+    "date": "2024-03-08",
+    "teacherId": "2",
+    "records": [
+      {
+        "studentId": "3",
+        "studentName": "Zafar Karimov",
+        "status": "present",
+        "note": ""
+      },
+      {
+        "studentId": "4",
+        "studentName": "Malika Yusupova",
+        "status": "absent",
+        "note": "Kasal"
+      }
+    ],
+    "createdAt": "2024-03-08T09:00:00.000Z"
+  },
+  {
+    "id": "876ba654-05a0-4251-a36d-8e706ce75c7c",
+    "courseId": "1",
+    "date": "2026-05-31",
+    "teacherId": "1",
+    "records": [
+      {
+        "studentId": "3",
+        "studentName": "Zafar Karimov",
+        "status": "late",
+        "note": ""
+      },
+      {
+        "studentId": "4",
+        "studentName": "Malika Yusupova",
+        "status": "present",
+        "note": ""
+      }
+    ],
+    "createdAt": "2026-05-31T10:36:07.658Z"
+  }
+]

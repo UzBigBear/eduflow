@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduFlow LMS — O'quv Boshqaruv Tizimi</title>
+  <meta name="description" content="EduFlow — zamonaviy maktab o'quv boshqaruv tizimi. Kurslar, darslar, topshiriqlar va baholar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- ========== LOGIN PAGE ========== -->
+<div id="loginPage" class="auth-page">
+  <div class="auth-bg">
+    <div class="auth-orb orb1"></div>
+    <div class="auth-orb orb2"></div>
+    <div class="auth-orb orb3"></div>
+  </div>
+  <div class="auth-container">
+    <div class="auth-logo">
+      <div class="logo-icon">🎓</div>
+      <h1 class="logo-text">EduFlow <span>LMS</span></h1>
+      <p class="logo-sub">O'quv Boshqaruv Tizimi</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab" onclick="showAuthTab('login')">Kirish</button>
+      <button class="auth-tab" id="registerTab" onclick="showAuthTab('register')">Ro'yxatdan o'tish</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>Username</label>
+        <div class="input-wrap">
+          <span class="input-icon">👤</span>
+          <input type="text" id="loginUsername" placeholder="username kiriting" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Parol</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="loginPassword" placeholder="parolni kiriting" required />
+        </div>
+      </div>
+      <div id="loginError" class="form-error hidden"></div>
+      <button type="submit" class="btn-primary btn-full" id="loginBtn">
+        <span class="btn-text">Kirish</span>
+        <span class="btn-spinner hidden">⏳</span>
+      </button>
+      <div class="auth-demo">
+        <p>Demo kirish:</p>
+        <div class="demo-btns">
+          <button type="button" onclick="quickLogin('admin','password123')" class="demo-btn admin">👑 Admin</button>
+          <button type="button" onclick="quickLogin('teacher1','password123')" class="demo-btn teacher">📚 O'qituvchi</button>
+          <button type="button" onclick="quickLogin('student1','password123')" class="demo-btn student">🎓 O'quvchi</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm" class="auth-form hidden" onsubmit="handleRegister(event)">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>To'liq ism</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="regName" placeholder="Ism Familiya" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Username</label>
+          <div class="input-wrap">
+            <span class="input-icon">@</span>
+            <input type="text" id="regUsername" placeholder="username" required />
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <div class="input-wrap">
+          <span class="input-icon">✉️</span>
+          <input type="email" id="regEmail" placeholder="email@example.com" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Parol</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="regPassword" placeholder="kamida 6 ta belgi" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Rol</label>
+        <div class="input-wrap">
+          <span class="input-icon">🎭</span>
+          <select id="regRole">
+            <option value="student">O'quvchi</option>
+            <option value="teacher">O'qituvchi</option>
+          </select>
+        </div>
+      </div>
+      <div id="regError" class="form-error hidden"></div>
+      <button type="submit" class="btn-primary btn-full">Ro'yxatdan o'tish</button>
+    </form>
+  </div>
+</div>
+
+<!-- ========== MAIN APP ========== -->
+<div id="mainApp" class="app hidden">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="sidebar-logo-icon">🎓</span>
+        <span class="sidebar-logo-text">EduFlow</span>
+      </div>
+      <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">👤</div>
+      <div class="user-info">
+        <span class="user-name" id="sidebarName">-</span>
+        <span class="user-role" id="sidebarRole">-</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-item active" href="#" onclick="navigateTo('dashboard')" data-page="dashboard">
+        <span class="nav-icon">📊</span><span class="nav-label">Dashboard</span>
+      </a>
+      <a class="nav-item" href="#" onclick="navigateTo('courses')" data-page="courses">
+        <span class="nav-icon">📚</span><span class="nav-label">Kurslar</span>
+      </a>
+      <a class="nav-item" href="#" onclick="navigateTo('lessons')" data-page="lessons">
+        <span class="nav-icon">📖</span><span class="nav-label">Darslar</span>
+      </a>
+      <a class="nav-item" href="#" onclick="navigateTo('assignments')" data-page="assignments">
+        <span class="nav-icon">📝</span><span class="nav-label">Topshiriqlar</span>
+      </a>
+      <a class="nav-item" href="#" onclick="navigateTo('grades')" data-page="grades">
+        <span class="nav-icon">🏆</span><span class="nav-label">Baholar</span>
+      </a>
+      <a class="nav-item" href="#" onclick="navigateTo('attendance')" data-page="attendance">
+        <span class="nav-icon">📅</span><span class="nav-label">Davomat</span>
+      </a>
+      <a class="nav-item" href="#" onclick="navigateTo('users')" data-page="users" id="navUsers">
+        <span class="nav-icon">👥</span><span class="nav-label">Foydalanuvchilar</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="handleLogout()">
+        <span>🚪</span> Chiqish
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content" id="mainContent">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-actions">
+        <div class="topbar-user">
+          <span id="topbarAvatar">👤</span>
+          <span id="topbarName">-</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Pages -->
+    <div class="page-content">
+
+      <!-- DASHBOARD PAGE -->
+      <div id="page-dashboard" class="page active">
+        <div class="page-header">
+          <h2 class="page-title">Dashboard</h2>
+          <p class="page-subtitle" id="welcomeMsg">Xush kelibsiz!</p>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="dashboard-bottom">
+          <div class="card">
+            <div class="card-header"><h3>📚 Kurslarim</h3></div>
+            <div id="dashboardCourses" class="mini-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>📝 So'nggi topshiriqlar</h3></div>
+            <div id="dashboardAssignments" class="mini-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSES PAGE -->
+      <div id="page-courses" class="page">
+        <div class="page-header">
+          <h2 class="page-title">📚 Kurslar</h2>
+          <div class="page-actions">
+            <div class="search-box">
+              <input type="text" id="courseSearch" placeholder="Kurs qidirish..." oninput="filterCourses()" />
+            </div>
+            <button class="btn-primary" id="addCourseBtn" onclick="openCourseModal()" style="display:none">+ Yangi kurs</button>
+          </div>
+        </div>
+        <div class="courses-grid" id="coursesGrid">
+          <div class="loading-spinner">Yuklanmoqda...</div>
+        </div>
+      </div>
+
+      <!-- LESSONS PAGE -->
+      <div id="page-lessons" class="page">
+        <div class="page-header">
+          <h2 class="page-title">📖 Darslar</h2>
+          <div class="page-actions">
+            <select id="lessonCourseFilter" class="select-filter" onchange="loadLessons()">
+              <option value="">Barcha kurslar</option>
+            </select>
+            <button class="btn-primary" id="addLessonBtn" onclick="openLessonModal()" style="display:none">+ Yangi dars</button>
+          </div>
+        </div>
+        <div id="lessonsContainer">
+          <div class="loading-spinner">Yuklanmoqda...</div>
+        </div>
+      </div>
+
+      <!-- ASSIGNMENTS PAGE -->
+      <div id="page-assignments" class="page">
+        <div class="page-header">
+          <h2 class="page-title">📝 Topshiriqlar</h2>
+          <div class="page-actions">
+            <select id="assignCourseFilter" class="select-filter" onchange="loadAssignments()">
+              <option value="">Barcha kurslar</option>
+            </select>
+            <button class="btn-primary" id="addAssignBtn" onclick="openAssignModal()" style="display:none">+ Yangi topshiriq</button>
+          </div>
+        </div>
+        <div id="assignmentsContainer">
+          <div class="loading-spinner">Yuklanmoqda...</div>
+        </div>
+      </div>
+
+      <!-- GRADES PAGE -->
+      <div id="page-grades" class="page">
+        <div class="page-header">
+          <h2 class="page-title">🏆 Baholar</h2>
+          <div class="page-actions">
+            <select id="gradesCourseFilter" class="select-filter" onchange="loadGrades()">
+              <option value="">Barcha kurslar</option>
+            </select>
+          </div>
+        </div>
+        <div id="gradesContainer">
+          <div class="loading-spinner">Yuklanmoqda...</div>
+        </div>
+      </div>
+
+      <!-- ATTENDANCE PAGE -->
+      <div id="page-attendance" class="page">
+        <div class="page-header">
+          <h2 class="page-title">📅 Davomat</h2>
+          <div class="page-actions">
+            <select id="attendCourseFilter" class="select-filter" onchange="loadAttendance()">
+              <option value="">Kurs tanlang</option>
+            </select>
+            <button class="btn-primary" id="addAttendBtn" onclick="openAttendanceModal()" style="display:none">+ Davomat belgilash</button>
+          </div>
+        </div>
+        <div id="attendanceContainer">
+          <div class="loading-spinner">Yuklanmoqda...</div>
+        </div>
+      </div>
+
+      <!-- USERS PAGE -->
+      <div id="page-users" class="page">
+        <div class="page-header">
+          <h2 class="page-title">👥 Foydalanuvchilar</h2>
+          <div class="page-actions">
+            <div class="filter-tabs">
+              <button class="filter-tab active" onclick="filterUsers('all', this)">Barchasi</button>
+              <button class="filter-tab" onclick="filterUsers('student', this)">O'quvchilar</button>
+              <button class="filter-tab" onclick="filterUsers('teacher', this)">O'qituvchilar</button>
+            </div>
+            <button class="btn-primary" onclick="openUserModal()">+ Yangi foydalanuvchi</button>
+          </div>
+        </div>
+        <div id="usersContainer">
+          <div class="loading-spinner">Yuklanmoqda...</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODALS ========== -->
+<div id="modalOverlay" class="modal-overlay hidden" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="/js/app.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/dashboard.js"></script>
+<script src="/js/courses.js"></script>
+<script src="/js/lessons.js"></script>
+<script src="/js/assignments.js"></script>
+<script src="/js/grades.js"></script>
+<script src="/js/attendance.js"></script>
+<script src="/js/users.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "1",
+    "courseId": "1",
+    "lessonId": null,
+    "title": "1-bob topshirig'i: O'zgaruvchilar",
+    "description": "Algebraic ifodalarni soddalashtiring va ko'rsatilgan qiymatda hisoblang.",
+    "content": "1. 3x + 2y - x + 5y ni soddalashtiring.\n2. a=3, b=2 bo'lganda 2a²+3b-a ni hisoblang.\n3. (x+2)(x-3) ni ko'paytiring.",
+    "dueDate": "2024-03-15T23:59:00.000Z",
+    "maxScore": 100,
+    "isPublished": true,
+    "submissions": [
+      {
+        "studentId": "3",
+        "studentName": "Zafar Karimov",
+        "submittedAt": "2024-03-14T18:30:00.000Z",
+        "answer": "1. 2x+7y\n2. 18+6-3=21\n3. x²-x-6",
+        "score": 95,
+        "feedback": "Juda yaxshi! 2-masalada kichik xato.",
+        "status": "graded"
+      },
+      {
+        "studentId": "4",
+        "studentName": "Malika Yusupova",
+        "submittedAt": "2024-03-15T10:00:00.000Z",
+        "answer": "1. 2x+7y\n2. 21\n3. x²-x-6",
+        "score": null,
+        "feedback": null,
+        "status": "submitted"
+      }
+    ],
+    "createdAt": "2024-03-01T00:00:00.000Z"
+  },
+  {
+    "id": "2",
+    "courseId": "1",
+    "lessonId": null,
+    "title": "2-bob topshirig'i: Chiziqli tenglamalar",
+    "description": "Chiziqli tenglamalarni yeching.",
+    "content": "1. 2x + 6 = 14\n2. 3(x-2) = x + 4\n3. x/4 + 3 = 7",
+    "dueDate": "2024-04-01T23:59:00.000Z",
+    "maxScore": 100,
+    "isPublished": true,
+    "submissions": [],
+    "createdAt": "2024-03-20T00:00:00.000Z"
+  }
+]

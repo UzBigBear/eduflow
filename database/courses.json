@@ -1,0 +1,36 @@
+[
+  {
+    "id": "1",
+    "title": "Matematika - Algebra",
+    "description": "9-10 sinf o'quvchilari uchun algebra kursi. Tenglamalar, funksiyalar va ko'phadlar.",
+    "teacherId": "2",
+    "teacherName": "Akbar Toshmatov",
+    "subject": "Matematika",
+    "grade": "10",
+    "duration": "3 oy",
+    "totalLessons": 24,
+    "thumbnail": null,
+    "enrolledStudents": ["3", "4"],
+    "isActive": true,
+    "createdAt": "2024-01-10T00:00:00.000Z",
+    "startDate": "2024-02-01",
+    "endDate": "2024-05-01"
+  },
+  {
+    "id": "2",
+    "title": "Fizika - Mexanika",
+    "description": "Klassik mexanika asoslari: kinematika, dinamika va statika.",
+    "teacherId": "2",
+    "teacherName": "Akbar Toshmatov",
+    "subject": "Fizika",
+    "grade": "10",
+    "duration": "2 oy",
+    "totalLessons": 16,
+    "thumbnail": null,
+    "enrolledStudents": ["3"],
+    "isActive": true,
+    "createdAt": "2024-01-15T00:00:00.000Z",
+    "startDate": "2024-02-01",
+    "endDate": "2024-04-01"
+  }
+]

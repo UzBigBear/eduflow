@@ -1,0 +1,44 @@
+[
+  {
+    "id": "1",
+    "courseId": "1",
+    "title": "Algebra kirish. O'zgaruvchilar va ifodalar",
+    "description": "Algebra asosiy tushunchalari, o'zgaruvchilar va algebraic ifodalar bilan ishlash.",
+    "content": "Bu darsda siz algebra asosiy tushunchalarini o'rganasiz. O'zgaruvchilar - harflar yordamida ifodalangan noma'lum miqdorlar. Masalan: x + 5 = 10 tenglamasida x o'zgaruvchi hisoblanadi.",
+    "videoUrl": null,
+    "duration": "45 daqiqa",
+    "order": 1,
+    "isPublished": true,
+    "completedBy": ["3"],
+    "resources": [],
+    "createdAt": "2024-01-20T00:00:00.000Z"
+  },
+  {
+    "id": "2",
+    "courseId": "1",
+    "title": "Chiziqli tenglamalar",
+    "description": "Bir noma'lumli chiziqli tenglamalarni yechish usullari.",
+    "content": "Chiziqli tenglama - ax + b = c ko'rinishidagi tenglama. Yechish usuli: noma'lumni bir tomonga yig'ish.",
+    "videoUrl": null,
+    "duration": "50 daqiqa",
+    "order": 2,
+    "isPublished": true,
+    "completedBy": [],
+    "resources": [],
+    "createdAt": "2024-01-22T00:00:00.000Z"
+  },
+  {
+    "id": "3",
+    "courseId": "2",
+    "title": "Kinematika asoslari",
+    "description": "Jismlarning harakati: tezlik, tezlanish, yo'l.",
+    "content": "Kinematika - mexanikaning harakatni o'rganuvchi bo'limi. Asosiy kattaliklar: yo'l (s), vaqt (t), tezlik (v), tezlanish (a).",
+    "videoUrl": null,
+    "duration": "55 daqiqa",
+    "order": 1,
+    "isPublished": true,
+    "completedBy": ["3"],
+    "resources": [],
+    "createdAt": "2024-01-25T00:00:00.000Z"
+  }
+]
