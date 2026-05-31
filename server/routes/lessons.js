@@ -1,13 +1,9 @@
 const express = require('express');
-const fs = require('fs');
-const path = require('path');
 const { v4: uuidv4 } = require('uuid');
 const authMiddleware = require('../middleware/auth');
 
 const router = express.Router();
-const DB_PATH = path.join(__dirname, '../../database');
-const readDB = (file) => JSON.parse(fs.readFileSync(path.join(DB_PATH, file), 'utf8'));
-const writeDB = (file, data) => fs.writeFileSync(path.join(DB_PATH, file), JSON.stringify(data, null, 2));
+const { readDB, writeDB } = require('../middleware/db');
 
 // Get lessons by course
 router.get('/', authMiddleware, (req, res) => {

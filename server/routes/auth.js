@@ -1,16 +1,11 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const fs = require('fs');
-const path = require('path');
 const { v4: uuidv4 } = require('uuid');
 
 const router = express.Router();
 const { JWT_SECRET } = require('../middleware/auth');
-const DB_PATH = path.join(__dirname, '../../database');
-
-const readDB = (file) => JSON.parse(fs.readFileSync(path.join(DB_PATH, file), 'utf8'));
-const writeDB = (file, data) => fs.writeFileSync(path.join(DB_PATH, file), JSON.stringify(data, null, 2));
+const { readDB, writeDB } = require('../middleware/db');
 
 // Login
 router.post('/login', async (req, res) => {

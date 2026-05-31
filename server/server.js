@@ -9,6 +9,7 @@ const lessonsRoutes = require('./routes/lessons');
 const assignmentsRoutes = require('./routes/assignments');
 const gradesRoutes = require('./routes/grades');
 const attendanceRoutes = require('./routes/attendance');
+const { readDB } = require('./middleware/db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -29,14 +30,12 @@ app.use('/api/attendance', attendanceRoutes);
 
 // Stats endpoint
 app.get('/api/stats', require('./middleware/auth'), (req, res) => {
-  const fs = require('fs');
-  const dbPath = path.join(__dirname, '../database');
   try {
-    const users = JSON.parse(fs.readFileSync(path.join(dbPath, 'users.json'), 'utf8'));
-    const courses = JSON.parse(fs.readFileSync(path.join(dbPath, 'courses.json'), 'utf8'));
-    const lessons = JSON.parse(fs.readFileSync(path.join(dbPath, 'lessons.json'), 'utf8'));
-    const assignments = JSON.parse(fs.readFileSync(path.join(dbPath, 'assignments.json'), 'utf8'));
-    const grades = JSON.parse(fs.readFileSync(path.join(dbPath, 'grades.json'), 'utf8'));
+    const users = readDB('users.json');
+    const courses = readDB('courses.json');
+    const lessons = readDB('lessons.json');
+    const assignments = readDB('assignments.json');
+    const grades = readDB('grades.json');
 
     const stats = {
       totalStudents: users.filter(u => u.role === 'student').length,
@@ -74,11 +73,18 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '../public/index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`\n🎓 School LMS Server ishga tushdi!`);
-  console.log(`🌐 Manzil: http://localhost:${PORT}`);
-  console.log(`\n📋 Demo foydalanuvchilar (parol: password123):`);
-  console.log(`   👑 Admin    - username: admin`);
-  console.log(`   📚 O'qituvchi - username: teacher1`);
-  console.log(`   🎓 O'quvchi  - username: student1\n`);
-});
+// Local development: start server normally
+// Vercel: export app as serverless handler
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`\n🎓 School LMS Server ishga tushdi!`);
+    console.log(`🌐 Manzil: http://localhost:${PORT}`);
+    console.log(`\n📋 Demo foydalanuvchilar (parol: password123):`);
+    console.log(`   👑 Admin    - username: admin`);
+    console.log(`   📚 O'qituvchi - username: teacher1`);
+    console.log(`   🎓 O'quvchi  - username: student1\n`);
+  });
+}
+
+// Required for Vercel serverless
+module.exports = app;
